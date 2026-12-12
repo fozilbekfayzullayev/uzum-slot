@@ -1,0 +1,25 @@
+[Unit]
+Description=Uzum slot bot
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=uzumbot
+Group=uzumbot
+WorkingDirectory=/opt/uzum-slot-bot
+Environment=HOME=/var/lib/uzum-slot-bot
+Environment=DB_PATH=/var/lib/uzum-slot-bot/data.db
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/uzum-slot-bot/.venv/bin/python bot.py
+Restart=always
+RestartSec=30
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/uzum-slot-bot
+
+[Install]
+WantedBy=multi-user.target
