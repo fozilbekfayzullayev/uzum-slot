@@ -26,6 +26,8 @@ TEXTS = {
     "err_auth": {"uz": "🔒 Uzum akkauntingiz bilan aloqa uzildi. Iltimos, qayta ulang.",
                  "ru": "🔒 Связь с аккаунтом Uzum потеряна. Подключите его заново."},
     "err_uzum": {"uz": "⚠️ Uzum xato qaytardi:\n<code>{err}</code>", "ru": "⚠️ Uzum вернул ошибку:\n<code>{err}</code>"},
+    "err_unavailable": {"uz": "⏳ Uzum hozir javob bermayapti. Birozdan keyin qayta urinib ko'ring.",
+                        "ru": "⏳ Uzum сейчас не отвечает. Попробуйте чуть позже."},
     "err_rate": {"uz": "⏳ Uzum so'rovlarni vaqtincha chekladi. 5 daqiqadan keyin urinib ko'ring.",
                  "ru": "⏳ Uzum временно ограничил запросы. Попробуйте через 5 минут."},
     "err_other": {"uz": "⚠️ Kutilmagan xato. Birozdan keyin qayta urinib ko'ring.",

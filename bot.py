@@ -90,6 +90,9 @@ async def on_error(event: ErrorEvent):
         await msg.answer(tr(lang, "err_auth"), reply_markup=connect_kb(lang))
     elif isinstance(e, UzumRateLimited):
         await msg.answer(tr(lang, "err_rate"))
+    elif isinstance(e, UzumApiError) and (service.is_challenge(e) or "<html" in str(e).lower()):
+        # Cloudflare yoki Uzum'ning HTML xato sahifasi: foydalanuvchiga xom HTML ko'rsatmaymiz
+        await msg.answer(tr(lang, "err_unavailable"))
     elif isinstance(e, UzumApiError):
         await msg.answer(tr(lang, "err_uzum", err=html.escape(str(e)[:500])))
     else:

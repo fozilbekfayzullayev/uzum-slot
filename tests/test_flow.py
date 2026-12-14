@@ -1676,6 +1676,27 @@ async def test_flow():
     ok("Настройки" in await a.say("⚙️ Sozlamalar"), "eski tildagi tugma ishlamadi")
     ok("Сотрудники" in await a.tap(f"shdelyes:{refs[58006]}"), "olib tashlash eslatmasi")
     ok(await db.get_service(conn), "do'kon bilan xizmat akkaunti o'chdi")
+
+    # Uzum'ning HTML javobi (Cloudflare) foydalanuvchiga xom holda ko'rsatilmaydi
+    from types import SimpleNamespace as NS
+    got = []
+
+    async def answer(text, **kw):
+        got.append(text)
+    msg = NS(answer=answer)
+    user = NS(id=1001)
+    for err, want, bad in (
+        (UzumApiError('HTTP 403 /seller/shop/1/invoice: <!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title>', 403),
+         "javob bermayapti", "<"),
+        (UzumApiError("HTTP 502 /x: <html><body>Bad Gateway</body></html>", 502), "javob bermayapti", "<html"),
+        (UzumApiError('HTTP 400 /x: {"error":"Bad"}', 400), "xato qaytardi", None),
+    ):
+        got.clear()
+        await app.on_error(NS(exception=err, update=NS(message=NS(answer=answer, from_user=user), callback_query=None)))
+        text = got[0] if got else ""
+        ok(want in text, f"xato matni: {text[:80]}")
+        if bad:
+            ok(bad not in text, f"xom HTML ketdi: {text[:80]}")
     await conn.close()
 
 
